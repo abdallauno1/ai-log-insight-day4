@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>ai-log-insight – Day 4</h1>
+<input id="q" placeholder="Why did the payment service fail?" size="40"/>
+<button onclick="analyze()">Analyze</button>
+<pre id="out"></pre>
+<script>
+async function analyze(){
+ const text = document.getElementById("q").value;
+ const r = await fetch("http://localhost:8000/logs/analyze", {
+   method: "POST",
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify({question: text, k: 5})
+ });
+ document.getElementById("out").innerText = JSON.stringify(await r.json(), null, 2);
+}
+</script>
+</body>
+</html>
